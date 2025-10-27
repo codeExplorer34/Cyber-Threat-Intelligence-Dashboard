@@ -1,0 +1,94 @@
+# 🛡️ Cyber Threat Intelligence (CTI) Dashboard  
+
+A real-time Flask web application that aggregates **IP/domain reputation data** from **VirusTotal** and **AbuseIPDB APIs** to help identify and analyze potential cyber threats.  
+This project demonstrates how threat intelligence feeds can be automated and visualized for use in **SOC (Security Operations Center)** environments.  
+
+---
+
+## 🧠 Overview  
+
+The **Cyber Threat Intelligence (CTI) Dashboard** is a web-based tool that helps cybersecurity analysts quickly check the **reputation of IP addresses or domains**.  
+By integrating **VirusTotal** and **AbuseIPDB**, it provides a combined risk score and stores lookup history for reference — making it a practical tool for proactive defense.  
+
+---
+
+## 🎯 Objective  
+
+To develop a lightweight, automated **threat intelligence dashboard** that:  
+- Fetches and combines data from public CTI APIs.  
+- Displays results in a clean, user-friendly web interface.  
+- Provides a consolidated risk score to assess potential threats.  
+- Demonstrates understanding of **Flask**, **API integration**, and **cyber threat analysis**.  
+
+---
+
+## ⚙️ Features  
+
+✅ Scan any IP address or domain and fetch live threat data.  
+✅ Integrates **VirusTotal** and **AbuseIPDB** APIs.  
+✅ Calculates a combined **Risk Score (Low / Medium / High)** based on API responses.  
+✅ Stores lookup results in an **SQLite database** for future reference.  
+✅ Displays **Recent Lookups** directly on the dashboard.  
+✅ Modern Apple-style **glassmorphic UI** with pure HTML & CSS.  
+
+---
+
+## 🧰 Tools & Technologies  
+
+| Category | Tools Used |
+|-----------|-------------|
+| Language | Python 3 |
+| Framework | Flask |
+| Frontend | HTML, CSS |
+| Database | SQLite |
+| APIs | VirusTotal, AbuseIPDB |
+| Libraries | requests, python-dotenv, pandas |
+| IDE | Visual Studio Code |
+
+---
+
+## 🧩 System Architecture  
+
+---
+
+## 🔍 How It Works  
+
+1️⃣ **User Input** — The user enters an IP or domain on the dashboard.  
+2️⃣ **API Requests** — Flask fetches data from:  
+   - **VirusTotal API:** Checks malicious detections, owner, ASN, and country.  
+   - **AbuseIPDB API:** Returns abuse confidence score and total reports.  
+3️⃣ **Analysis Engine** — Combines both responses into a unified threat score (0–100).  
+4️⃣ **Database Logging** — Saves each lookup (IP/domain + score + timestamp) in SQLite.  
+5️⃣ **Dashboard Output** — Displays final risk level and detailed information with clean UI.  
+
+---
+
+## 📊 Results  
+
+| Parameter | Example |
+|-----------|----------|
+| Input | 8.8.8.8 |
+| VirusTotal Result | Clean (Google ASN) |
+| AbuseIPDB Result | 0% Confidence |
+| Final Risk Score | 🟢 Low (5/100) |
+| Stored in Database | Yes ✅ |
+
+The dashboard successfully detects malicious or suspicious IPs in real time, stores them for reference, and visually classifies risk levels for easy analysis.  
+
+---
+
+## 🧮 Installation & Setup  
+
+### 1️⃣ Clone the Repository  
+```bash
+git clone https://github.com/<yourusername>/cti-dashboard.git
+cd cti-dashboard
+python -m venv venv
+venv\Scripts\activate
+source venv/bin/activate
+pip install -r requirements.txt
+VT_API_KEY=your_virustotal_api_key
+ABUSE_API_KEY=your_abuseipdb_api_key
+python app.py
+
+

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Threat Intelligence Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <i class="fas fa-shield-alt header-icon"></i>
+                <h1 class="gradient-text">Cyber Threat Intelligence Dashboard</h1>
+                <p class="subtitle">Real-time threat analysis and intelligence gathering</p>
+            </div>
+        </header>
+<!-- Quick Stats Section -->
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon safe">
+            <i class="fas fa-shield-check"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Safe Targets</h3>
+            <span class="stat-number">{{ safe_count }}</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon warning">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Warnings</h3>
+            <span class="stat-number">{{ warning_count }}</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon danger">
+            <i class="fas fa-skull-crossbones"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Critical</h3>
+            <span class="stat-number">{{ critical_count }}</span>
+        </div>
+    </div>
+</section>
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section card glass">
+                <h2><i class="fas fa-search"></i> Threat Analysis</h2>
+                <p class="search-description">Enter an IP address or domain to analyze potential threats</p>
+                <form method="POST" action="/scan" class="search-form">
+                    <div class="input-group">
+                        <i class="fas fa-globe input-icon"></i>
+                        <input type="text" name="target" placeholder="Enter IP address or domain (e.g., 8.8.8.8 or example.com)" required>
+                    </div>
+                    <button type="submit" class="scan-button">
+                        <i class="fas fa-radar-dish"></i>
+                        Analyze Threat
+                    </button>
+                </form>
+            </section>
+
+            <!-- Recent Lookups Section -->
+            <section class="history-section card">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Recent Lookups</h2>
+                    <span class="badge">{{ history|length if history else 0 }}</span>
+                </div>
+                
+                {% if history %}
+                <div class="table-container">
+                    <table class="lookup-table">
+                        <thead>
+                            <tr>
+                                <th>Target</th>
+                                <th>Risk Score</th>
+                                <th>Timestamp</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in history %}
+                            <tr class="fade-in">
+                                <td class="target-value">{{ item[0] }}</td>
+                                <td>
+                                    <div class="score-indicator {% if item[1] < 30 %}low{% elif item[1] < 70 %}medium{% else %}high{% endif %}">
+                                        {{ item[1] }}
+                                    </div>
+                                </td>
+                                <td class="timestamp">{{ item[2] }}</td>
+                                <td>
+                                    {% if item[1] < 30 %}
+                                        <span class="status-badge safe"><i class="fas fa-check-circle"></i> Safe</span>
+                                    {% elif item[1] < 70 %}
+                                        <span class="status-badge warning"><i class="fas fa-exclamation-triangle"></i> Warning</span>
+                                    {% else %}
+                                        <span class="status-badge danger"><i class="fas fa-skull-crossbones"></i> Critical</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-search empty-icon"></i>
+                    <h3>No recent lookups</h3>
+                    <p>Start by analyzing your first IP address or domain above</p>
+                </div>
+                {% endif %}
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Cyber Threat Intelligence Dashboard &copy; 2024</p>
+        </footer>
+    </div>
+</body>
+</html>

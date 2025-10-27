@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Result - CTI Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container result-container fade-in">
+    <!-- Header -->
+    <header class="result-header">
+      <a href="/" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Back to Dashboard
+      </a>
+      <div class="header-content">
+        <i class="fas fa-file-alt result-icon"></i>
+        <h1 class="gradient-text">Threat Analysis Report</h1>
+        <p class="target-display">{{ value }}</p>
+      </div>
+    </header>
+
+    <!-- Risk Assessment Card -->
+    <section class="card risk-assessment glass">
+      <div class="risk-header">
+        <h2><i class="fas fa-chart-line"></i> Overall Risk Assessment</h2>
+        <div class="scan-time">
+          <i class="fas fa-clock"></i>
+          Scanned: {{ scan_time if scan_time else "Just now" }}
+        </div>
+      </div>
+      <div class="risk-score-container">
+        <div class="score-circle {% if score < 30 %}low{% elif score < 70 %}medium{% else %}high{% endif %}">
+          <span class="score-value">{{ score }}</span>
+          <span class="score-label">/100</span>
+        </div>
+        <div class="risk-details">
+          <h3 class="risk-level {% if score < 30 %}low{% elif score < 70 %}medium{% else %}high{% endif %}">
+            {% if score < 30 %}
+              <i class="fas fa-check-circle"></i> Low Risk
+            {% elif score < 70 %}
+              <i class="fas fa-exclamation-triangle"></i> Medium Risk
+            {% else %}
+              <i class="fas fa-skull-crossbones"></i> High Risk
+            {% endif %}
+          </h3>
+          <p class="risk-description">
+            {% if score < 30 %}
+              This target shows minimal threat indicators and appears safe.
+            {% elif score < 70 %}
+              Moderate threat level detected. Further investigation recommended.
+            {% else %}
+              High threat level detected. Immediate action recommended.
+            {% endif %}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intelligence Sources -->
+    <div class="intelligence-grid">
+      <!-- VirusTotal -->
+      <section class="card intel-card">
+        <div class="card-header">
+          <i class="fas fa-virus"></i>
+          <h3>VirusTotal Analysis</h3>
+          <span class="source-badge">VirusTotal</span>
+        </div>
+        <div class="card-content">
+          {% if vt and vt.data %}
+          <div class="intel-stats">
+            <div class="stat-item">
+              <span class="stat-label">Owner</span>
+              <span class="stat-value">{{ vt.data.attributes.as_owner or 'Unknown' }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Country</span>
+              <span class="stat-value">{{ vt.data.attributes.country or 'Unknown' }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Malicious Engines</span>
+              <span class="stat-value danger">{{ vt.data.attributes.last_analysis_stats.malicious }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Suspicious Engines</span>
+              <span class="stat-value warning">{{ vt.data.attributes.last_analysis_stats.suspicious }}</span>
+            </div>
+          </div>
+          {% else %}
+          <div class="no-data">
+            <i class="fas fa-exclamation-circle"></i>
+            <p>No VirusTotal data available</p>
+          </div>
+          {% endif %}
+        </div>
+      </section>
+
+      <!-- AbuseIPDB -->
+      <section class="card intel-card">
+        <div class="card-header">
+          <i class="fas fa-flag"></i>
+          <h3>AbuseIPDB Report</h3>
+          <span class="source-badge">AbuseIPDB</span>
+        </div>
+        <div class="card-content">
+          {% if abuse and abuse.data %}
+          <div class="intel-stats">
+            <div class="stat-item">
+              <span class="stat-label">Abuse Confidence</span>
+              <span class="stat-value {% if abuse.data.abuseConfidenceScore > 70 %}danger{% elif abuse.data.abuseConfidenceScore > 30 %}warning{% else %}safe{% endif %}">
+                {{ abuse.data.abuseConfidenceScore }}%
+              </span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Total Reports</span>
+              <span class="stat-value">{{ abuse.data.totalReports }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Last Reported</span>
+              <span class="stat-value">{{ abuse.data.lastReportedAt or 'Never' }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">ISP</span>
+              <span class="stat-value">{{ abuse.data.isp or 'Unknown' }}</span>
+            </div>
+          </div>
+          {% else %}
+          <div class="no-data">
+            <i class="fas fa-exclamation-circle"></i>
+            <p>No AbuseIPDB data available</p>
+          </div>
+          {% endif %}
+        </div>
+      </section>
+    </div>
+
+    <!-- Actions -->
+    <section class="actions-section">
+      <a href="/" class="btn btn-primary">
+        <i class="fas fa-home"></i>
+        Back to Dashboard
+      </a>
+      <button class="btn btn-secondary" onclick="window.print()">
+        <i class="fas fa-print"></i>
+        Print Report
+      </button>
+    </section>
+  </div>
+</body>
+</html>
